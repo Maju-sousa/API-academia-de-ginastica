@@ -31,7 +31,6 @@ export function createApp() {
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],
     exposedHeaders: ['X-Request-Id', 'X-Instance'],
-    credentials: true,
     maxAge: 86400,
     optionsSuccessStatus: 204,
   }));

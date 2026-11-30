@@ -218,7 +218,7 @@ async function restoreSession() {
 }
 /* ---------- Navegação / permissões ---------- */
 const titles = {
-    dashboard: 'Dashboard',
+    dashboard: 'Visão geral',
     members: 'Membros',
     workouts: 'Treinos',
     checkins: 'Check-ins',
@@ -274,8 +274,8 @@ function openModal(title, fields, onSubmit) {
     els.modalFields.innerHTML = fields;
     modalSubmit = onSubmit;
     hideError(els.modalError);
-    els.overlay.style.display = 'block';
-    els.modal.style.display = 'block';
+    els.overlay.style.display = 'flex';
+    els.modal.style.display = 'flex';
 }
 function openCheckin() {
     const memberField = els.formCheckin.querySelector('.field');
@@ -283,8 +283,8 @@ function openCheckin() {
         memberField.style.display = isStaff() ? 'block' : 'none';
     els.formCheckin.reset();
     hideError(els.checkinError);
-    els.overlay.style.display = 'block';
-    els.checkinModal.style.display = 'block';
+    els.overlay.style.display = 'flex';
+    els.checkinModal.style.display = 'flex';
 }
 function closeModals() {
     els.overlay.style.display = 'none';

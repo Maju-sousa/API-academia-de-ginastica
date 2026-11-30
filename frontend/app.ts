@@ -280,7 +280,7 @@ async function restoreSession(): Promise<void> {
 
 /* ---------- Navegação / permissões ---------- */
 const titles: Record<string, string> = {
-  dashboard: 'Dashboard',
+  dashboard: 'Visão geral',
   members: 'Membros',
   workouts: 'Treinos',
   checkins: 'Check-ins',
@@ -337,8 +337,8 @@ function openModal(title: string, fields: string, onSubmit: (values: FormValues)
   els.modalFields.innerHTML = fields;
   modalSubmit = onSubmit;
   hideError(els.modalError);
-  els.overlay.style.display = 'block';
-  els.modal.style.display = 'block';
+  els.overlay.style.display = 'flex';
+  els.modal.style.display = 'flex';
 }
 
 function openCheckin(): void {
@@ -346,8 +346,8 @@ function openCheckin(): void {
   if (memberField) memberField.style.display = isStaff() ? 'block' : 'none';
   els.formCheckin.reset();
   hideError(els.checkinError);
-  els.overlay.style.display = 'block';
-  els.checkinModal.style.display = 'block';
+  els.overlay.style.display = 'flex';
+  els.checkinModal.style.display = 'flex';
 }
 
 function closeModals(): void {
