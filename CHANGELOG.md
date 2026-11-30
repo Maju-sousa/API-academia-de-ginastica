@@ -3,6 +3,39 @@
 Todas as mudanças relevantes do projeto **Starlife** são registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.0.0] — 2026-12-01 · Entrega final
+
+### Adicionado
+- **Documentação interativa**: contrato OpenAPI 3.1 e Swagger UI em `/docs`
+  (desligável com `API_DOCS_ENABLED=false`).
+- **Check-ins** registram quem fez o registro (`recorded_by_id`, nova migração
+  `20261130000000_checkin_recorded_by`) e devolvem o nome do membro e de quem registrou.
+- **Seed de demonstração** com três membros, treinos e check-ins.
+- **Frontend servido pelo Nginx** na mesma origem da API: indicador da réplica que respondeu,
+  painel de últimos check-ins, treinos com vários exercícios, detalhe e edição de treino.
+- **CI/CD**: jobs separados para backend e frontend e publicação da imagem no GHCR em push na `main`.
+- `Makefile` com atalhos (`make up`, `make test`, `make lb`...) e `infra/scripts/setup-env.mjs`,
+  que cria o `.env` com um `JWT_SECRET` aleatório.
+- Documentação: arquitetura com diagramas, mapeamento ASVS com IDs oficiais, roteiro da apresentação
+  e `docs/demo.http`.
+
+### Alterado
+- **Backend em TypeScript**: tipos de entrada inferidos dos schemas Zod, tipos do banco gerados pelo Prisma,
+  `tsx` no desenvolvimento e build para `dist/` no Docker (imagem em dois estágios).
+- **Estrutura de pastas**: `backend/` (API, Prisma, testes, Dockerfile), `frontend/` (`src/` e `public/`)
+  e `infra/` (Nginx e scripts). Um único `.env` na raiz.
+- Log de segurança quando o rate limit é excedido.
+- Postgres e Redis no Compose escutam só em `127.0.0.1`.
+
+### Corrigido
+- A sanitização fazia `trim` em todas as strings, **inclusive senhas**: uma senha com espaço no
+  começo ou no fim era alterada antes do hash (ASVS V6.2.8).
+- O Nginx repassava o `X-Forwarded-For` enviado pelo cliente; agora sobrescreve, impedindo
+  falsificar o IP para escapar do rate limit (ASVS V4.1.3).
+- A CSP do Helmet com `upgrade-insecure-requests` quebrava páginas servidas em HTTP local.
+- Frontend: a lista de check-ins não mostrava nomes; o membro não conseguia registrar presença
+  (campo obrigatório escondido); o card de check-ins mostrava o total geral em vez do dia.
+
 ## [0.2.0] — 2026-11-25 · Parcial 2
 
 ### Adicionado

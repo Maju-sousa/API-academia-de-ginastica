@@ -1,0 +1,5 @@
+# normalizes line endings so windows checkouts don't show every file as changed
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

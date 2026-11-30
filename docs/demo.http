@@ -1,0 +1,77 @@
+### roteiro de requisições para a demonstração
+### abra no vs code com a extensão "rest client" e clique em "send request"
+
+@base = http://localhost:8080
+@api = {{base}}/api/v1
+
+### 1. health: rode várias vezes e veja "instance" mudar (load balancing)
+GET {{base}}/health
+
+### 2. login como admin
+# @name admin
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@starlife.dev", "password": "starlife-admin-123" }
+
+###
+@adminToken = {{admin.response.body.data.accessToken}}
+
+### 3. login como membro
+# @name member
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "member@starlife.dev", "password": "starlife-member-123" }
+
+###
+@memberToken = {{member.response.body.data.accessToken}}
+
+### 4. sem token: 401 padronizado
+GET {{api}}/members
+
+### 5. membro tentando listar todos os membros: 403 (autorização por papel)
+GET {{api}}/members
+Authorization: Bearer {{memberToken}}
+
+### 6. admin lista membros com busca e paginação
+GET {{api}}/members?search=ana&limit=5
+Authorization: Bearer {{adminToken}}
+
+### 7. validação: lista todos os campos inválidos de uma vez
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "name": "A", "email": "nao-e-email", "password": "123" }
+
+### 8. mass assignment: membro tentando mudar o próprio status -> 400 (campo não permitido)
+# o schema .strict() recusa a chave antes mesmo de consultar o banco
+PATCH {{api}}/members/00000000-0000-4000-8000-000000000000
+Authorization: Bearer {{memberToken}}
+Content-Type: application/json
+
+{ "status": "ACTIVE", "phone": "(89) 99999-0000" }
+
+### 9. treinos do membro (1ª chamada vai ao banco e grava no cache; as próximas vêm do redis)
+GET {{api}}/workouts
+Authorization: Bearer {{memberToken}}
+
+### 10. check-in do próprio membro
+POST {{api}}/check-ins
+Authorization: Bearer {{memberToken}}
+Content-Type: application/json
+
+{}
+
+### 11. repetir o check-in: 409 (intervalo mínimo de 60 min)
+POST {{api}}/check-ins
+Authorization: Bearer {{memberToken}}
+Content-Type: application/json
+
+{}
+
+### 12. erro inesperado não vaza stack trace: json malformado
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email":

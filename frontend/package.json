@@ -1,0 +1,14 @@
+{
+  "name": "starlife-frontend",
+  "version": "1.0.0",
+  "description": "Painel web da Starlife — TypeScript compilado para public/app.js",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.0"
+  }
+}
