@@ -2,7 +2,7 @@
 
 API RESTful para gestão de academia de ginástica — Trabalho Final de **Programação para a Web II** (UFPI / CSHNB).
 
-> Status: **infraestrutura base pronta** (pipeline de middlewares, autenticação JWT com papéis, banco com migrações, cache, load balancing e CI). Os módulos de **membros**, **treinos** e **check-ins** serão implementados a seguir pela equipe.
+> Status: **concluído** (pipeline de middlewares, autenticação JWT com papéis, banco com migrações, cache, load balancing, CI e todos os módulos: membros, treinos, check-ins e usuários). Front-end simples incluído em `frontend/`.
 
 ## Stack
 
@@ -132,6 +132,20 @@ A API fica em **http://localhost:3000** (com hot reload).
 | POST | `/api/v1/auth/register` | público | Cadastro (sempre cria um `MEMBER`) |
 | POST | `/api/v1/auth/login` | público | Retorna `accessToken` (JWT) |
 | GET | `/api/v1/auth/me` | autenticado | Dados do usuário logado |
+| GET | `/api/v1/users` | ADMIN | Lista usuários (filtro por `role`) |
+| POST | `/api/v1/users` | ADMIN | Cria usuário ADMIN/TRAINER |
+| GET | `/api/v1/members` | ADMIN, TRAINER | Lista membros paginada (busca, status) |
+| POST | `/api/v1/members` | ADMIN | Cadastra membro |
+| GET | `/api/v1/members/me` | MEMBER | Seu próprio perfil |
+| GET | `/api/v1/members/:id` | autenticado | Detalhe do membro (próprio se MEMBER) |
+| PATCH | `/api/v1/members/:id` | ADMIN, MEMBER | Atualiza membro (ADMIN muda status também) |
+| GET | `/api/v1/workouts` | autenticado | Lista treinos (escopo por papel) |
+| POST | `/api/v1/workouts` | ADMIN, TRAINER | Cria treino para um membro |
+| GET | `/api/v1/workouts/:id` | autenticado | Detalhe do treino |
+| PATCH | `/api/v1/workouts/:id` | ADMIN, TRAINER | Atualiza treino |
+| DELETE | `/api/v1/workouts/:id` | ADMIN, TRAINER | Remove treino |
+| POST | `/api/v1/check-ins` | autenticado | Registra check-in (próprio se MEMBER) |
+| GET | `/api/v1/check-ins` | autenticado | Lista check-ins (filtros: membro, período) |
 
 Exemplo:
 
@@ -179,9 +193,16 @@ Erro (sempre o mesmo formato, sem stack trace):
 5. Registre as rotas em `src/routes.js`.
 6. Mudou o banco? Edite `prisma/schema.prisma` e rode `npm run db:migrate -- --name <descricao>`.
 
+## Front-end
+
+Uma interface simples (HTML/CSS/JS puro) está em `frontend/`. Ela consome a API e cobre login, cadastro, membros, treinos e check-ins.
+
+Não há build: basta abrir `frontend/index.html` no navegador e apontar a variável `API_BASE_URL` (padrão: `http://localhost:8080`) no topo de `frontend/app.js`.
+
 ## Documentação
 
 - [Pipeline de middlewares](docs/middlewares.md)
+- [Cache (Redis)](docs/cache.md)
 - [Segurança (OWASP ASVS)](docs/seguranca.md)
 - [Changelog](CHANGELOG.md)
 

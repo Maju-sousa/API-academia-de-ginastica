@@ -26,7 +26,15 @@ export function createApp() {
   app.use(requestId);
   app.use(requestLogger);
   app.use(helmet());
-  app.use(cors({ origin: env.CORS_ORIGIN === '*' ? '*' : env.CORS_ORIGIN.split(',') }));
+  app.use(cors({
+    origin: env.CORS_ORIGIN === '*' ? '*' : env.CORS_ORIGIN.split(','),
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],
+    exposedHeaders: ['X-Request-Id', 'X-Instance'],
+    credentials: true,
+    maxAge: 86400,
+    optionsSuccessStatus: 204,
+  }));
   app.use((_req, res, next) => {
     res.setHeader('X-Instance', instance);
     next();
