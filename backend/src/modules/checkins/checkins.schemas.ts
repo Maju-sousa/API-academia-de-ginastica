@@ -14,6 +14,8 @@ export const listCheckInsQuery = paginationQuery.extend({
   memberId: z.uuid().optional(),
   from: dateOrDateTime.optional(),
   to: dateOrDateTime.optional(),
+  // nome ou e-mail do aluno (só faz diferença para a equipe)
+  search: z.string().trim().max(100).optional(),
 });
 
 export type CreateCheckInInput = z.infer<typeof createCheckInSchema>;

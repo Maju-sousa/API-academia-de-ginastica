@@ -20,8 +20,8 @@ O TTL é uma rede de segurança: mesmo que uma invalidação falhe, nenhum dado 
 
 | Operação | Chave no Redis | TTL | Invalidada por |
 | --- | --- | --- | --- |
-| Detalhe | `starlife:workouts:item:<id>` | 60 s | create / update / delete |
-| Listagem | `starlife:workouts:list:<escopo>:<memberId>:<page>:<limit>` | 60 s | create / update / delete |
+| Detalhe | `startlife:workouts:item:<id>` | 60 s | create / update / delete |
+| Listagem | `startlife:workouts:list:<escopo>:<memberId>:<page>:<limit>` | 60 s | create / update / delete |
 
 ### Escopo na chave (segurança)
 
@@ -46,9 +46,9 @@ O cliente é criado com `enableOfflineQueue: false` e `maxRetriesPerRequest: 1`.
 ## Como demonstrar
 
 ```powershell
-docker compose exec redis redis-cli --scan --pattern 'starlife:*'   # vazio
+docker compose exec redis redis-cli --scan --pattern 'startlife:*'   # vazio
 # abra a tela de Treinos no navegador
-docker compose exec redis redis-cli --scan --pattern 'starlife:*'   # chaves criadas
-docker compose exec redis redis-cli ttl 'starlife:workouts:list:all:-:1:100'
+docker compose exec redis redis-cli --scan --pattern 'startlife:*'   # chaves criadas
+docker compose exec redis redis-cli ttl 'startlife:workouts:list:all:-:1:100'
 # edite um treino e rode o --scan de novo: as chaves somem
 ```

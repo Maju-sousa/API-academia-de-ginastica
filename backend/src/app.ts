@@ -50,7 +50,7 @@ export function createApp() {
   if (env.API_DOCS_ENABLED) {
     app.get('/docs/openapi.json', (_req, res) => res.json(openapi));
     app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi, {
-      customSiteTitle: 'Starlife API — Docs',
+      customSiteTitle: 'Start Life API — Docs',
       customCss: '.swagger-ui .topbar { display: none }',
       swaggerOptions: { persistAuthorization: true, validatorUrl: null },
     }));

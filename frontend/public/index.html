@@ -3,286 +3,332 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Starlife — Academia</title>
-  <meta name="description" content="Painel da Starlife: membros, treinos e check-ins." />
+  <base href="/" />
+  <title>Entrar — Start Life Academia</title>
+  <meta name="description" content="Painel da Start Life Academia: membros, treinos e presença." />
+  <link rel="icon" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1.7.0" />
 </head>
-<body>
+<body class="booting">
+  <div class="boot" id="boot" role="status" aria-live="polite">
+    <img src="assets/simbolo.png" alt="" width="72" height="72" />
+    <span id="bootText">Verificando sua sessão…</span>
+  </div>
+
   <div class="app">
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="brand-mark">S</div>
-        <div class="brand-info">
-          <span class="brand-name">Starlife</span>
-          <span class="brand-tag">ACADEMIA DE GINÁSTICA</span>
-        </div>
-      </div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu lateral">
+      <img class="brand" src="assets/logo-startlife.png" alt="Start Life Academia" width="386" height="283" />
 
       <nav class="nav" aria-label="Navegação principal">
-        <p class="nav-label">MENU</p>
-        <a href="#" class="nav-item active" data-page="dashboard">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>Visão geral</span>
+        <a href="/" class="nav-item active" data-page="dashboard" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="currentColor" stroke="none"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>
+          <span>Início</span>
         </a>
-        <a href="#" class="nav-item" data-page="members">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <a href="/membros" class="nav-item" data-page="members">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.6" fill="currentColor" stroke="none"/><path d="M2.8 20.5c.5-3.7 3-6 6.2-6s5.7 2.3 6.2 6"/><path d="M15.5 4.4a3.2 3.2 0 0 1 0 6.2"/><path d="M17.6 14.6c2 .7 3.3 2.9 3.6 5.9"/></svg>
           <span id="navMembersLabel">Membros</span>
         </a>
-        <a href="#" class="nav-item" data-page="workouts">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="M21 21l-1-1"/><path d="M3 3l1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+        <a href="/treinos" class="nav-item" data-page="workouts">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="6" width="3.5" height="12" rx="1.3" fill="currentColor" stroke="none"/><rect x="16" y="6" width="3.5" height="12" rx="1.3" fill="currentColor" stroke="none"/><path d="M2.5 9.5v5M21.5 9.5v5M8 12h8"/></svg>
           <span>Treinos</span>
         </a>
-        <a href="#" class="nav-item" data-page="checkins">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-          <span>Check-ins</span>
+        <a href="/presenca" class="nav-item" data-page="checkins">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/><rect x="12.5" y="13" width="5" height="4.6" rx="1.3" fill="currentColor" stroke="none"/></svg>
+          <span>Presença</span>
         </a>
       </nav>
 
       <div class="sidebar-footer">
         <div class="user-card" id="userCard" style="display:none">
-          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="avatar" id="userAvatar">U</div>
           <div class="user-info">
             <span class="user-name" id="userName">—</span>
             <span class="user-role" id="userRole">—</span>
           </div>
+          <button class="btn-logout" id="btnLogout" type="button" style="display:none" aria-label="Sair da conta" title="Sair">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5H7A3 3 0 0 0 4 6.5v11a3 3 0 0 0 3 3h3"/><path d="m15.5 7.5 4.5 4.5-4.5 4.5"/><path d="M20 12H9.5"/></svg>
+          </button>
         </div>
-        <button class="btn-logout" id="btnLogout" type="button" style="display:none">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          Sair da conta
-        </button>
       </div>
     </aside>
 
-    <!-- Main -->
     <main class="main">
-      <header class="header">
-        <div class="header-left">
-          <button class="btn-menu" id="btnMenu" aria-label="Abrir menu">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-          </button>
-          <h1 class="page-title" id="pageTitle">Visão geral</h1>
+      <header class="topbar">
+        <button class="btn-menu" id="btnMenu" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+        </button>
+        <div class="topbar-text">
+          <h1 class="page-title" id="pageTitle">Início</h1>
+          <p class="page-sub" id="pageSub"></p>
         </div>
-        <div class="header-right">
+        <div class="topbar-right">
           <span class="instance-chip" id="instanceChip" title="Réplica da API que respondeu a última requisição (load balancing)" hidden>
             <span class="instance-dot" aria-hidden="true"></span>
-            <span id="instanceName">—</span>
+            Réplica <strong id="instanceName">—</strong>
           </span>
-          <span class="badge-pill" id="badgeRole">—</span>
+          <span class="role-pill" id="badgeRole" aria-label="Seu papel">—</span>
         </div>
       </header>
 
-      <!-- Auth -->
-      <section class="auth-overlay" id="authOverlay">
-        <div class="auth-shell">
-          <div class="auth-brand" aria-hidden="true">
-            <div class="brand-glow"></div>
-            <span class="eyebrow">STARLIFE · DESDE 2026</span>
-            <h2>Mais força<br>em cada <em>rep.</em></h2>
-            <p>Gerencie membros, treinos e presença em um só lugar.</p>
-            <div class="brand-stats">
-              <div><strong>24/7</strong><span>Academia aberta</span></div>
-              <div><strong>100%</strong><span>Foco no treino</span></div>
-            </div>
-          </div>
+      <!-- auth -->
+      <section class="auth" id="authOverlay" aria-label="Acesso ao painel">
+        <div class="auth-brand">
+          <canvas class="auth-canvas" id="authCanvas" aria-hidden="true"></canvas>
+          <img src="assets/logo-startlife.png" alt="Start Life Academia" width="386" height="283" />
+          <p>Academia de musculação e saúde em Picos.</p>
+          <a class="insta" href="https://www.instagram.com/startlifeoficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Start Life Academia (abre em nova aba)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+            @startlifeoficial
+          </a>
+        </div>
 
-          <div class="auth-card">
-            <div class="auth-card-top">
-              <div class="auth-logo">S</div>
-              <span class="auth-kicker" id="authSubtitle">Acesse sua conta da Starlife</span>
+        <div class="auth-panel">
+          <form id="authForm" class="auth-form">
+            <h2 class="auth-heading" id="authTitle">Entrar</h2>
+            <p class="auth-sub" id="authSubtitle">Acesse o painel da academia.</p>
+            <input type="hidden" id="authMode" value="login" />
+            <div id="registerFields" class="field" style="display:none">
+              <label for="authName">Nome completo</label>
+              <input id="authName" type="text" name="name" autocomplete="name" />
             </div>
-            <h2 class="auth-heading" id="authTitle">Bem-vindo de volta</h2>
-
-            <form id="authForm" class="auth-form">
-              <input type="hidden" id="authMode" value="login" />
-              <div class="field">
-                <label for="authEmail">E-mail</label>
-                <input id="authEmail" type="email" name="email" required placeholder="voce@email.com" autocomplete="email" />
+            <div class="field">
+              <label for="authEmail">E-mail</label>
+              <input id="authEmail" type="email" name="email" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="authPassword">Senha</label>
+              <div class="password-wrap">
+                <input id="authPassword" type="password" name="password" required minlength="8" autocomplete="current-password" />
+                <button type="button" class="password-toggle" id="togglePassword" aria-label="Mostrar senha" aria-pressed="false" aria-controls="authPassword">
+                  <svg class="icon eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.6 3.5"/><path d="M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m3 3 18 18"/></svg>
+                </button>
               </div>
-              <div class="field">
-                <label for="authPassword">Senha</label>
-                <input id="authPassword" type="password" name="password" required minlength="8" placeholder="••••••••" autocomplete="current-password" />
-              </div>
-              <div id="registerFields" class="field" style="display:none">
-                <label for="authName">Nome completo</label>
-                <input id="authName" type="text" name="name" placeholder="Seu nome" autocomplete="name" />
-              </div>
-              <button type="submit" class="btn btn-primary btn-block" id="authBtn">Entrar</button>
-              <p class="auth-switch">
-                <span id="switchText">Não tem conta?</span>
-                <span class="link" id="switchLink">Crie uma agora</span>
-              </p>
-              <div id="authError" class="msg error" role="alert" style="display:none"></div>
-            </form>
-          </div>
+              <p class="caps-hint" id="capsHint" hidden>Caps Lock está ligado.</p>
+            </div>
+            <div id="authError" class="msg error" role="alert" aria-live="assertive" style="display:none"></div>
+            <button type="submit" class="btn btn-primary btn-block" id="authBtn">Entrar</button>
+            <p class="auth-switch">
+              <span id="switchText">Ainda não é aluno?</span>
+              <button type="button" class="link" id="switchLink">Criar conta</button>
+            </p>
+          </form>
         </div>
       </section>
 
-      <!-- Páginas -->
+      <!-- início -->
       <section class="page" id="pageDashboard">
-        <div class="page-intro">
-          <span class="eyebrow">PAINEL</span>
-          <h2>Tudo sob controle.</h2>
-          <p>Acompanhe o movimento da academia em tempo real.</p>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span><span class="stat-trend" id="statMembersTrend">total</span></div>
+        <div class="stats">
+          <button type="button" class="stat" id="cardMembers">
+            <span class="stat-top"><span class="stat-label" id="statMembersLabel">Membros ativos</span><svg class="icon stat-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
             <span class="stat-value" id="statMembers">—</span>
-            <span class="stat-label" id="statMembersLabel">Membros ativos</span>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="M21 21l-1-1"/><path d="M3 3l1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg></span><span class="stat-trend">total</span></div>
+            <span class="stat-hint" id="statMembersHint">&nbsp;</span>
+          </button>
+          <button type="button" class="stat" id="cardWorkouts">
+            <span class="stat-top"><span class="stat-label" id="statWorkoutsLabel">Treinos cadastrados</span><svg class="icon stat-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
             <span class="stat-value" id="statWorkouts">—</span>
-            <span class="stat-label" id="statWorkoutsLabel">Treinos cadastrados</span>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span><span class="stat-trend">hoje</span></div>
-            <span class="stat-value" id="statCheckins">—</span>
-            <span class="stat-label">Check-ins hoje</span>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span><span class="stat-trend live">online</span></div>
+            <span class="stat-hint" id="statWorkoutsHint">&nbsp;</span>
+          </button>
+          <section class="stat stat-today stat-days" id="cardCheckins" aria-roledescription="carrossel" aria-labelledby="dayLabel">
+            <div class="stat-top">
+              <span class="stat-label" id="dayLabel">Check-ins hoje</span>
+              <div class="day-nav">
+                <button type="button" class="day-btn" id="dayPrev" aria-label="Ver o dia anterior" aria-controls="dayTrack"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button type="button" class="day-btn" id="dayNext" aria-label="Ver o dia seguinte" aria-controls="dayTrack" disabled><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </div>
+            <div class="day-track" id="dayTrack" tabindex="0" aria-label="Check-ins por dia. Use as setas do teclado ou arraste para trocar o dia."></div>
+            <span class="sr-only" id="dayLive" aria-live="polite"></span>
+          </section>
+          <button type="button" class="stat" id="cardInstance">
+            <span class="stat-top"><span class="stat-label">Réplica que respondeu</span>
+              <svg class="icon stat-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span>
             <span class="stat-value stat-value-sm" id="statInstance">—</span>
-            <span class="stat-label">Réplica que respondeu</span>
-          </div>
+            <span class="stat-hint" id="statInstanceHint">Clique para chamar a API de novo</span>
+          </button>
         </div>
 
-        <div class="panel">
-          <div class="panel-header">
-            <div><span class="eyebrow">PRESENÇA</span><h3>Últimos check-ins</h3></div>
-            <a href="#" class="link-more" data-goto="checkins">Ver todos</a>
+        <div class="dash">
+          <div class="dash-col">
+            <section class="panel">
+              <header class="panel-head">
+                <div>
+                  <h2>Frequência nos últimos 7 dias</h2>
+                  <p class="panel-note" id="weekNote">Clique em um dia para ver quem treinou.</p>
+                </div>
+                <span class="week-stats" id="weekTotal"></span>
+              </header>
+              <div class="week" id="weekChart" aria-label="Check-ins por dia nos últimos 7 dias"></div>
+            </section>
+
+            <section class="panel">
+              <header class="panel-head">
+                <div>
+                  <h2>Últimos check-ins</h2>
+                  <p class="panel-note" id="recentNote">Clique em um aluno para ver as entradas dele.</p>
+                </div>
+                <a href="#presenca" class="pill pill-link" data-goto="checkins">Ver todos</a>
+              </header>
+              <ul class="activity" id="recentCheckins"><li class="empty">Carregando…</li></ul>
+            </section>
           </div>
-          <ul class="activity" id="recentCheckins"><li class="activity-empty">Carregando…</li></ul>
+
+          <section class="panel">
+            <header class="panel-head">
+              <div>
+                <h2 id="calendarTitle">—</h2>
+                <p class="panel-note" id="calendarNote">Quanto mais verde, mais check-ins no dia.</p>
+              </div>
+              <div class="cal-nav">
+                <button type="button" class="icon-btn" id="calPrev" aria-label="Mês anterior">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="calNext" aria-label="Próximo mês">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </header>
+            <div class="calendar" id="calendarGrid" aria-label="Dias com check-in no mês"></div>
+            <div class="calendar-foot">
+              <span class="cal-total"><span class="dot" aria-hidden="true"></span><span id="profileMonth">—</span></span>
+              <span class="cal-legend" id="calLegend" aria-hidden="true">menos <i class="lvl-1"></i><i class="lvl-2"></i><i class="lvl-3"></i> mais</span>
+            </div>
+          </section>
         </div>
       </section>
 
       <section class="page" id="pageMembers" style="display:none">
-        <div class="page-header">
-          <div><span class="eyebrow">CADASTRO</span><h2>Membros</h2></div>
-          <button class="btn btn-primary" id="btnNewMember">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            Novo membro
-          </button>
-        </div>
+        <div class="seg-cards" id="memberTabs" role="group" aria-label="Filtrar alunos pela situação da matrícula"></div>
         <div class="toolbar">
           <div class="search-box">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
-            <input type="text" id="memberSearch" placeholder="Buscar por nome ou e-mail..." />
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+            <input type="search" id="memberSearch" placeholder="Buscar aluno por nome ou e-mail" aria-label="Buscar alunos por nome ou e-mail" />
+            <span class="search-spinner" aria-hidden="true"></span>
+            <kbd title="Atalho: tecla /">/</kbd>
           </div>
-          <select id="memberStatus" aria-label="Filtrar por status">
+          <select id="memberStatus" aria-label="Filtrar por status" hidden>
             <option value="">Todos os status</option>
             <option value="ACTIVE">Ativos</option>
             <option value="INACTIVE">Inativos</option>
             <option value="SUSPENDED">Suspensos</option>
           </select>
+          <button class="btn btn-primary" id="btnNewMember" type="button">Cadastrar membro</button>
         </div>
-        <div class="table-wrap">
+        <div class="panel table-panel">
           <table>
-            <thead><tr><th>Membro</th><th>E-mail</th><th>Status</th><th>Telefone</th><th>Ações</th></tr></thead>
+            <thead><tr><th>Membro</th><th>E-mail</th><th>Status</th><th>Telefone</th><th><span class="sr-only">Ações</span></th></tr></thead>
             <tbody id="membersBody"></tbody>
           </table>
+          <div class="list-foot" id="membersFoot"></div>
         </div>
       </section>
 
       <section class="page" id="pageWorkouts" style="display:none">
-        <div class="page-header">
-          <div><span class="eyebrow">TREINOS</span><h2>Programas de treino</h2></div>
-          <button class="btn btn-primary" id="btnNewWorkout">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            Novo treino
-          </button>
-        </div>
+        <div class="seg-cards" id="workoutTabs" role="group" aria-label="Filtrar treinos pelo foco"></div>
         <div class="toolbar">
           <div class="search-box">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
-            <input type="text" id="workoutSearch" placeholder="Buscar treinos..." />
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+            <input type="search" id="workoutSearch" placeholder="Buscar por treino ou aluno" aria-label="Buscar treinos por título ou aluno" />
+            <span class="search-spinner" aria-hidden="true"></span>
+            <kbd title="Atalho: tecla /">/</kbd>
           </div>
+          <button class="btn btn-primary" id="btnNewWorkout" type="button">Criar treino</button>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Título</th><th>Membro</th><th>Treinador</th><th>Exercícios</th><th>Criado em</th><th>Ações</th></tr></thead>
-            <tbody id="workoutsBody"></tbody>
-          </table>
+        <div class="list-panel">
+          <div class="workout-grid" id="workoutsBody"></div>
+          <div class="list-foot" id="workoutsFoot"></div>
         </div>
       </section>
 
       <section class="page" id="pageCheckins" style="display:none">
-        <div class="page-header">
-          <div><span class="eyebrow">PRESENÇA</span><h2>Check-ins</h2></div>
-          <button class="btn btn-primary" id="btnNewCheckin">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            Registrar presença
-          </button>
-        </div>
         <div class="toolbar">
           <div class="search-box">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
-            <input type="text" id="checkinSearch" placeholder="Buscar membro..." />
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+            <input type="search" id="checkinSearch" placeholder="Buscar aluno por nome ou e-mail" aria-label="Buscar check-ins por aluno" />
+            <span class="search-spinner" aria-hidden="true"></span>
+            <kbd title="Atalho: tecla /">/</kbd>
           </div>
+          <select id="checkinPeriod" aria-label="Filtrar por período">
+            <option value="">Todo o período</option>
+            <option value="hoje">Hoje</option>
+            <option value="7dias">Últimos 7 dias</option>
+            <option value="30dias">Últimos 30 dias</option>
+          </select>
+          <span class="filter-chip" id="checkinDayChip" hidden>
+            <span id="checkinDayLabel">—</span>
+            <button type="button" id="checkinDayClear" aria-label="Remover filtro de dia">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </span>
+          <button class="btn btn-primary" id="btnNewCheckin" type="button">Registrar presença</button>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Membro</th><th>Data/Hora</th><th>Registrado por</th></tr></thead>
-            <tbody id="checkinsBody"></tbody>
-          </table>
+        <section class="panel heat-panel">
+          <header class="panel-head">
+            <div>
+              <h2 id="heatTitle">Quando a academia enche</h2>
+              <p class="panel-note" id="heatNote">Check-ins dos últimos 30 dias por dia da semana e hora.</p>
+            </div>
+            <span class="pill" id="heatPeak">—</span>
+          </header>
+          <div class="heat" id="heatmap"></div>
+          <div class="heat-legend" aria-hidden="true">menos <i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i> mais</div>
+        </section>
+        <div class="list-panel timeline-panel">
+          <div class="timeline" id="checkinsBody"></div>
+          <div class="list-foot" id="checkinsFoot"></div>
         </div>
       </section>
 
-      <!-- Modais -->
+      <!-- modais -->
       <div class="overlay" id="overlay"></div>
 
       <div class="modal" id="modalForm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
-          <button class="modal-close" id="btnCloseModal" aria-label="Fechar">
+          <button class="modal-close" id="btnCloseModal" type="button" aria-label="Fechar">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
-          <span class="eyebrow">STARLIFE</span>
           <h3 id="modalTitle">Novo registro</h3>
           <form id="formModal">
             <div id="modalFields" class="modal-fields"></div>
+            <div id="modalError" class="msg error" role="alert" style="display:none"></div>
             <div class="modal-actions">
               <button type="button" class="btn btn-secondary" id="btnModalCancel">Cancelar</button>
               <button type="submit" class="btn btn-primary">Salvar</button>
             </div>
-            <div id="modalError" class="msg error" role="alert" style="display:none"></div>
           </form>
         </div>
       </div>
 
       <div class="modal" id="modalCheckin" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">
         <div class="modal-content">
-          <button class="modal-close" id="btnCloseCheckin" aria-label="Fechar">
+          <button class="modal-close" id="btnCloseCheckin" type="button" aria-label="Fechar">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
-          <span class="eyebrow">PRESENÇA</span>
-          <h3 id="checkinTitle">Registrar check-in</h3>
+          <h3 id="checkinTitle">Registrar presença</h3>
           <form id="formCheckin">
             <div class="field" id="checkinStaffField">
               <label for="memberEmail">E-mail do membro</label>
-              <input id="memberEmail" type="email" name="memberEmail" required placeholder="membro@email.com" />
-              <p class="field-hint">Use o e-mail cadastrado do membro.</p>
+              <input id="memberEmail" type="email" name="memberEmail" required />
             </div>
-            <div class="field-hint checkin-self" id="checkinSelf">
-              Sua presença será registrada agora. Check-ins repetidos em menos de 60 minutos são bloqueados.
-            </div>
+            <p class="field-hint" id="checkinSelf">Sua presença será registrada agora. Um novo check-in só é aceito depois de 60 minutos.</p>
+            <div id="checkinError" class="msg error" role="alert" style="display:none"></div>
             <div class="modal-actions">
               <button type="button" class="btn btn-secondary" id="btnCheckinCancel">Cancelar</button>
               <button type="submit" class="btn btn-primary">Confirmar presença</button>
             </div>
-            <div id="checkinError" class="msg error" role="alert" style="display:none"></div>
           </form>
         </div>
       </div>
+
       <div class="modal" id="modalView" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
-        <div class="modal-content">
-          <button class="modal-close" id="btnCloseView" aria-label="Fechar">
+        <div class="modal-content modal-wide">
+          <button class="modal-close" id="btnCloseView" type="button" aria-label="Fechar">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
-          <span class="eyebrow" id="viewEyebrow">DETALHES</span>
+          <p class="muted" id="viewEyebrow"></p>
           <h3 id="viewTitle">—</h3>
           <div id="viewBody"></div>
         </div>
@@ -292,6 +338,6 @@
     </main>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=1.7.0"></script>
 </body>
 </html>

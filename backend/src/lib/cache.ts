@@ -2,7 +2,7 @@ import { Redis } from 'ioredis';
 import { env } from '../config/env.js';
 import { logger } from './logger.js';
 
-const PREFIX = 'starlife:';
+const PREFIX = 'startlife:';
 
 const client = env.REDIS_URL
   ? new Redis(env.REDIS_URL, { lazyConnect: true, maxRetriesPerRequest: 1, enableOfflineQueue: false })

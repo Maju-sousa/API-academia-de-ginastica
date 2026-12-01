@@ -50,11 +50,21 @@ export async function create(user: AuthUser, { memberId }: CreateCheckInInput) {
 
 const boundary = (value: string, time: string) => new Date(value.length === 10 ? `${value}${time}` : value);
 
-export async function list(user: AuthUser, { memberId, from, to, ...paging }: ListCheckInsQuery) {
+export async function list(user: AuthUser, { memberId, from, to, search, ...paging }: ListCheckInsQuery) {
   const where: Prisma.CheckInWhereInput = {};
 
   if (isStaff(user)) {
     if (memberId) where.memberId = memberId;
+    if (search) {
+      where.member = {
+        user: {
+          OR: [
+            { name: { contains: search, mode: 'insensitive' } },
+            { email: { contains: search, mode: 'insensitive' } },
+          ],
+        },
+      };
+    }
   } else {
     where.memberId = (await memberOfUser(user.id)).id;
   }

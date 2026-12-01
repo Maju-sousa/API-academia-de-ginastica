@@ -9,7 +9,7 @@ import { Roles } from '../../utils/roles.js';
 import type { LoginInput, RegisterInput } from './auth.schemas.js';
 
 // compared against when the email doesn't exist, keeps response time even
-const DUMMY_HASH = bcrypt.hashSync('starlife-dummy-password', 10);
+const DUMMY_HASH = bcrypt.hashSync('startlife-dummy-password', 10);
 
 export function toPublicUser<T extends { passwordHash: string }>({ passwordHash: _, ...user }: T) {
   return user;

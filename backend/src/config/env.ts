@@ -11,8 +11,8 @@ const schema = z.object({
 
   JWT_SECRET: z.string().min(32),
   JWT_EXPIRES_IN: z.string().default('15m'),
-  JWT_ISSUER: z.string().default('starlife-api'),
-  JWT_AUDIENCE: z.string().default('starlife-clients'),
+  JWT_ISSUER: z.string().default('startlife-api'),
+  JWT_AUDIENCE: z.string().default('startlife-clients'),
 
   BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
   CORS_ORIGIN: z.string().default('*'),

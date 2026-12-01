@@ -6,7 +6,7 @@ export default defineConfig({
     env: {
       NODE_ENV: 'test',
       LOG_LEVEL: 'silent',
-      DATABASE_URL: 'postgresql://starlife:starlife@localhost:5432/starlife_test',
+      DATABASE_URL: 'postgresql://startlife:startlife@localhost:5432/startlife_test',
       JWT_SECRET: 'test-secret-test-secret-test-secret-123456',
     },
   },

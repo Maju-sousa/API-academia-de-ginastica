@@ -37,8 +37,8 @@ const token = (role: Role, id = A) =>
   jwt.sign({ role }, process.env.JWT_SECRET!, {
     subject: id,
     algorithm: 'HS256',
-    issuer: 'starlife-api',
-    audience: 'starlife-clients',
+    issuer: 'startlife-api',
+    audience: 'startlife-clients',
   });
 const as = (role: Role, id?: string) => ({ Authorization: `Bearer ${token(role, id)}` });
 
@@ -202,6 +202,33 @@ describe('workouts', () => {
     expect(cache.remember.mock.calls[0][0]).toContain(`member:${B}`);
   });
 
+  it('searches by title or member name, skipping the cache', async () => {
+    prisma.workout.findMany.mockResolvedValue([]);
+    prisma.workout.count.mockResolvedValue(0);
+
+    const res = await request(app).get('/api/v1/workouts?search=inferiores').set(as('ADMIN'));
+
+    expect(res.status).toBe(200);
+    expect(prisma.workout.findMany.mock.calls[0][0].where.OR).toHaveLength(2);
+    expect(cache.remember).not.toHaveBeenCalled();
+  });
+
+  it('filters by focus and keeps it in the cache key', async () => {
+    prisma.workout.findMany.mockResolvedValue([]);
+    prisma.workout.count.mockResolvedValue(0);
+
+    const res = await request(app).get('/api/v1/workouts?focus=LOWER').set(as('ADMIN'));
+
+    expect(res.status).toBe(200);
+    expect(prisma.workout.findMany.mock.calls[0][0].where.focus).toBe('LOWER');
+    expect(cache.remember.mock.calls[0][0]).toContain(':LOWER:');
+  });
+
+  it('rejects an unknown focus', async () => {
+    const res = await request(app).get('/api/v1/workouts?focus=PERNAS').set(as('ADMIN'));
+    expect(res.status).toBe(400);
+  });
+
   it('serves the listing from cache without touching the database', async () => {
     cache.remember.mockResolvedValue({ items: [{ id: 'cached' }], meta: { page: 1 } });
 
@@ -304,6 +331,16 @@ describe('check-ins', () => {
 
     expect(res.status).toBe(200);
     expect(prisma.checkIn.findMany.mock.calls[0][0].where.createdAt).toBeDefined();
+  });
+
+  it('lets staff search check-ins by member name or e-mail', async () => {
+    prisma.checkIn.findMany.mockResolvedValue([]);
+    prisma.checkIn.count.mockResolvedValue(0);
+
+    const res = await request(app).get('/api/v1/check-ins?search=wagner').set(as('TRAINER'));
+
+    expect(res.status).toBe(200);
+    expect(prisma.checkIn.findMany.mock.calls[0][0].where.member.user.OR).toHaveLength(2);
   });
 
   it('rejects an invalid date', async () => {

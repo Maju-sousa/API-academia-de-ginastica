@@ -1,7 +1,7 @@
 {
-  "name": "starlife-api",
+  "name": "startlife-api",
   "version": "1.0.0",
-  "description": "Starlife — API RESTful para gestão de academia de ginástica (PWeb2 - UFPI)",
+  "description": "Start Life — API RESTful para gestão de academia de ginástica (PWeb2 - UFPI)",
   "private": true,
   "type": "module",
   "main": "dist/src/server.js",

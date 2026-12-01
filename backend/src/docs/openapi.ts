@@ -33,7 +33,7 @@ const exercise = {
 export const openapi = {
   openapi: '3.1.0',
   info: {
-    title: 'Starlife API',
+    title: 'Start Life API',
     version,
     description:
       'API RESTful para gestão de academia de ginástica — Trabalho Final de Programação para a Web II (UFPI/CSHNB).\n\n'
@@ -88,12 +88,13 @@ export const openapi = {
       },
       Role: { type: 'string', enum: ['ADMIN', 'TRAINER', 'MEMBER'] },
       MemberStatus: { type: 'string', enum: ['ACTIVE', 'INACTIVE', 'SUSPENDED'] },
+      WorkoutFocus: { type: 'string', enum: ['FULL_BODY', 'LOWER', 'UPPER', 'ARMS_CORE'], description: 'Grupo muscular principal' },
       User: {
         type: 'object',
         properties: {
           id: { type: 'string', format: 'uuid' },
           name: { type: 'string', example: 'Ana Souza' },
-          email: { type: 'string', format: 'email', example: 'ana@starlife.dev' },
+          email: { type: 'string', format: 'email', example: 'ana@startlife.dev' },
           role: ref('Role'),
           createdAt: { type: 'string', format: 'date-time' },
         },
@@ -125,6 +126,7 @@ export const openapi = {
           title: { type: 'string', example: 'Treino A — Inferiores' },
           description: { type: ['string', 'null'] },
           exercises: { type: 'array', items: ref('Exercise') },
+          focus: ref('WorkoutFocus'),
           memberId: { type: 'string', format: 'uuid' },
           trainerId: { type: 'string', format: 'uuid' },
           trainer: { type: 'object', properties: { id: { type: 'string' }, name: { type: 'string' } } },
@@ -181,8 +183,8 @@ export const openapi = {
           type: 'object',
           required: ['email', 'password'],
           properties: {
-            email: { type: 'string', format: 'email', example: 'admin@starlife.dev' },
-            password: { type: 'string', example: 'starlife-admin-123' },
+            email: { type: 'string', format: 'email', example: 'admin@startlife.dev' },
+            password: { type: 'string', example: 'startlife-admin-123' },
           },
         }),
         responses: { 200: { description: 'OK', ...data(ref('Session')) }, ...errors(400, 401, 429) },
@@ -288,7 +290,12 @@ export const openapi = {
         tags: ['Workouts'],
         summary: 'Lista treinos (cache 60 s; escopo por papel)',
         security: secured,
-        parameters: [...pagination, uuidParam('memberId', 'query')],
+        parameters: [
+          ...pagination,
+          uuidParam('memberId', 'query'),
+          { name: 'search', in: 'query', description: 'Título do treino ou nome do aluno', schema: { type: 'string' } },
+          { name: 'focus', in: 'query', schema: ref('WorkoutFocus') },
+        ],
         responses: { 200: { description: 'OK', ...page('Workout') }, ...errors(400, 401, 403) },
       },
       post: {
@@ -302,6 +309,7 @@ export const openapi = {
             title: { type: 'string' },
             description: { type: ['string', 'null'] },
             memberId: { type: 'string', format: 'uuid' },
+            focus: ref('WorkoutFocus'),
             exercises: { type: 'array', maxItems: 50, items: ref('Exercise') },
           },
         }),
@@ -326,6 +334,7 @@ export const openapi = {
           properties: {
             title: { type: 'string' },
             description: { type: ['string', 'null'] },
+            focus: ref('WorkoutFocus'),
             exercises: { type: 'array', items: ref('Exercise') },
           },
         }),
@@ -349,6 +358,7 @@ export const openapi = {
           uuidParam('memberId', 'query'),
           { name: 'from', in: 'query', description: 'AAAA-MM-DD ou ISO 8601', schema: { type: 'string' } },
           { name: 'to', in: 'query', description: 'AAAA-MM-DD ou ISO 8601', schema: { type: 'string' } },
+          { name: 'search', in: 'query', description: 'Nome ou e-mail do aluno (equipe)', schema: { type: 'string' } },
         ],
         responses: { 200: { description: 'OK', ...page('CheckIn') }, ...errors(400, 401, 403) },
       },

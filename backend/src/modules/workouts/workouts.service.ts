@@ -49,7 +49,7 @@ export async function create(user: AuthUser, { memberId, ...data }: CreateWorkou
   return workout;
 }
 
-export async function list(user: AuthUser, { memberId, ...paging }: ListWorkoutsQuery) {
+export async function list(user: AuthUser, { memberId, search, focus, ...paging }: ListWorkoutsQuery) {
   // who can see what: member -> own, trainer -> the ones he created, admin -> all
   const where: Prisma.WorkoutWhereInput = {};
   let scope = 'all';
@@ -66,25 +66,34 @@ export async function list(user: AuthUser, { memberId, ...paging }: ListWorkouts
     if (memberId) where.memberId = memberId;
   }
 
-  // scope is part of the key, so one user never receives another user's cached list
-  const key = `${PREFIX}list:${scope}:${memberId ?? '-'}:${paging.page}:${paging.limit}`;
+  if (focus) where.focus = focus;
 
-  return cache.remember(
-    key,
-    async () => {
-      const [items, total] = await Promise.all([
-        prisma.workout.findMany({
-          where,
-          include,
-          orderBy: { createdAt: 'desc' },
-          ...paginate(paging),
-        }),
-        prisma.workout.count({ where }),
-      ]);
-      return { items, meta: pageMeta(paging, total) };
-    },
-    TTL,
-  );
+  if (search) {
+    where.OR = [
+      { title: { contains: search, mode: 'insensitive' } },
+      { member: { user: { name: { contains: search, mode: 'insensitive' } } } },
+    ];
+  }
+
+  const load = async () => {
+    const [items, total] = await Promise.all([
+      prisma.workout.findMany({
+        where,
+        include,
+        orderBy: { createdAt: 'desc' },
+        ...paginate(paging),
+      }),
+      prisma.workout.count({ where }),
+    ]);
+    return { items, meta: pageMeta(paging, total) };
+  };
+
+  // buscas digitadas mudam a cada tecla: vão direto ao banco para não encher o redis de chaves
+  if (search) return load();
+
+  // scope is part of the key, so one user never receives another user's cached list
+  const key = `${PREFIX}list:${scope}:${memberId ?? '-'}:${focus ?? '-'}:${paging.page}:${paging.limit}`;
+  return cache.remember(key, load, TTL);
 }
 
 export async function getById(user: AuthUser, id: string) {

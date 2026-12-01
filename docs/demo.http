@@ -12,7 +12,7 @@ GET {{base}}/health
 POST {{api}}/auth/login
 Content-Type: application/json
 
-{ "email": "admin@starlife.dev", "password": "starlife-admin-123" }
+{ "email": "admin@startlife.dev", "password": "startlife-admin-123" }
 
 ###
 @adminToken = {{admin.response.body.data.accessToken}}
@@ -22,7 +22,7 @@ Content-Type: application/json
 POST {{api}}/auth/login
 Content-Type: application/json
 
-{ "email": "member@starlife.dev", "password": "starlife-member-123" }
+{ "email": "member@startlife.dev", "password": "startlife-member-123" }
 
 ###
 @memberToken = {{member.response.body.data.accessToken}}

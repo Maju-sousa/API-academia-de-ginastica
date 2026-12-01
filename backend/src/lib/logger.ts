@@ -3,7 +3,7 @@ import { env, isProduction } from '../config/env.js';
 
 export const logger = pino({
   level: env.LOG_LEVEL,
-  base: { service: 'starlife-api' },
+  base: { service: 'startlife-api' },
   redact: {
     paths: [
       'req.headers.authorization',

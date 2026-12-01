@@ -1,10 +1,10 @@
-name: starlife
+name: startlife
 
 x-api-env: &api-env
   NODE_ENV: production
   PORT: 3000
   LOG_LEVEL: ${LOG_LEVEL:-info}
-  DATABASE_URL: postgresql://${POSTGRES_USER:-starlife}:${POSTGRES_PASSWORD:-starlife}@postgres:5432/${POSTGRES_DB:-starlife}?schema=public
+  DATABASE_URL: postgresql://${POSTGRES_USER:-startlife}:${POSTGRES_PASSWORD:-startlife}@postgres:5432/${POSTGRES_DB:-startlife}?schema=public
   REDIS_URL: redis://redis:6379
   JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
   JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
@@ -17,9 +17,9 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-starlife}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-starlife}
-      POSTGRES_DB: ${POSTGRES_DB:-starlife}
+      POSTGRES_USER: ${POSTGRES_USER:-startlife}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-startlife}
+      POSTGRES_DB: ${POSTGRES_DB:-startlife}
     volumes:
       - pgdata:/var/lib/postgresql/data
     # bound to localhost only: reachable for local dev, never from the network
@@ -48,6 +48,8 @@ services:
     build: ./backend
     environment:
       <<: *api-env
+      # o histórico de demonstração usa os horários de Picos (manhã e noite)
+      TZ: America/Fortaleza
     command: sh -c "npx prisma migrate deploy && node dist/prisma/seed.js"
     depends_on:
       postgres:
@@ -56,7 +58,7 @@ services:
 
   api:
     build: ./backend
-    image: starlife-api:latest
+    image: startlife-api:latest
     restart: unless-stopped
     environment:
       <<: *api-env

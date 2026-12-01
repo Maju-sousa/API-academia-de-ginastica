@@ -36,17 +36,17 @@ check('health ok com banco e redis', health.json?.status === 'ok' && health.json
 check('load balancing entre réplicas', instances.size >= 2, `${instances.size} réplicas responderam`);
 
 const front = await call(base);
-check('frontend servido pelo nginx', front.status === 200 && front.text.includes('Starlife'));
+check('frontend servido pelo nginx', front.status === 200 && front.text.includes('Start Life'));
 check('frontend com CSP', !!front.headers.get('content-security-policy'));
 check('swagger em /docs', (await call(`${base}/docs/`)).status === 200);
 
 // autenticação e papéis
-const admin = await login('admin@starlife.dev', 'starlife-admin-123');
-const trainer = await login('trainer@starlife.dev', 'starlife-trainer-123');
-const member = await login('member@starlife.dev', 'starlife-member-123');
+const admin = await login('admin@startlife.dev', 'startlife-admin-123');
+const trainer = await login('trainer@startlife.dev', 'startlife-trainer-123');
+const member = await login('member@startlife.dev', 'startlife-member-123');
 check('login dos 3 papéis (seed)', !!admin && !!trainer && !!member);
 
-const wrong = await call('/auth/login', { method: 'POST', body: { email: 'admin@starlife.dev', password: 'errada' } });
+const wrong = await call('/auth/login', { method: 'POST', body: { email: 'admin@startlife.dev', password: 'errada' } });
 check('senha errada → 401 padronizado', wrong.status === 401 && !!wrong.json?.error?.requestId);
 check('sem token → 401', (await call('/members')).status === 401);
 check('membro listando membros → 403', (await call('/members', { token: member })).status === 403);

@@ -33,7 +33,7 @@ describe('login', () => {
     const token = await login();
     const payload = jwt.decode(token);
 
-    expect(payload).toMatchObject({ sub: USER, role: 'MEMBER', iss: 'starlife-api', aud: 'starlife-clients' });
+    expect(payload).toMatchObject({ sub: USER, role: 'MEMBER', iss: 'startlife-api', aud: 'startlife-clients' });
   });
 
   it('gives the same answer for unknown e-mail and wrong password', async () => {

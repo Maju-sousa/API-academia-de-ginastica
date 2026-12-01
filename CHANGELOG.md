@@ -1,6 +1,6 @@
 # Changelog
 
-Todas as mudanças relevantes do projeto **Starlife** são registradas aqui.
+Todas as mudanças relevantes do projeto **Start Life** são registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [1.0.0] — 2026-12-01 · Entrega final
@@ -10,7 +10,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   (desligável com `API_DOCS_ENABLED=false`).
 - **Check-ins** registram quem fez o registro (`recorded_by_id`, nova migração
   `20261130000000_checkin_recorded_by`) e devolvem o nome do membro e de quem registrou.
-- **Seed de demonstração** com três membros, treinos e check-ins.
+- **Busca no backend** em treinos (título ou aluno) e check-ins (nome ou e-mail do aluno), além da
+  que já existia em membros.
+- **Filtros na URL** do cliente (`/membros?status=ativos&busca=ana`, `/presenca?periodo=7dias`):
+  links diretos, recarregar e voltar/avançar mantêm a busca; contagem de resultados e paginação.
+- **Foco do treino** (`focus`: corpo inteiro, inferiores, superiores, braços e core), com a migração
+  `20261201000000_workout_focus` e filtro `?focus=` na listagem.
+- Cliente: indicadores com contagem em Membros e Treinos, treinos em cards com ilustração do grupo
+  muscular, mapa de horários e linha do tempo na Presença, check-ins por dia deslizáveis no painel.
+- **Seed de demonstração** com as contas Allyson (gestor), Maria Júlia (treinadora) e Alison (aluno),
+  13 alunos, dois treinadores, fichas variadas e 45 dias de frequência gerados de forma repetível.
 - **Frontend servido pelo Nginx** na mesma origem da API: indicador da réplica que respondeu,
   painel de últimos check-ins, treinos com vários exercícios, detalhe e edição de treino.
 - **CI/CD**: jobs separados para backend e frontend e publicação da imagem no GHCR em push na `main`.

@@ -1,4 +1,4 @@
-# Starlife API
+# Start Life API
 
 [![CI/CD](https://github.com/Maju-sousa/API-academia-de-ginastica/actions/workflows/ci.yml/badge.svg)](https://github.com/Maju-sousa/API-academia-de-ginastica/actions/workflows/ci.yml)
 ![Node](https://img.shields.io/badge/node-22-339933?logo=node.js&logoColor=white)
@@ -75,11 +75,11 @@ docker pull ghcr.io/maju-sousa/api-academia-de-ginastica:latest
 
 | Papel | E-mail | Senha |
 | --- | --- | --- |
-| ADMIN | admin@starlife.dev | starlife-admin-123 |
-| TRAINER | trainer@starlife.dev | starlife-trainer-123 |
-| MEMBER | member@starlife.dev | starlife-member-123 |
+| ADMIN | admin@startlife.dev | startlife-admin-123 |
+| TRAINER | trainer@startlife.dev | startlife-trainer-123 |
+| MEMBER | member@startlife.dev | startlife-member-123 |
 
-Também são criados três membros com treinos e check-ins de exemplo (`ana@`, `carlos@` e `fernanda@starlife.dev`, senha `starlife-member-123`).
+Também são criados três membros com treinos e check-ins de exemplo (`ana@`, `carlos@` e `fernanda@startlife.dev`, senha `startlife-member-123`).
 
 ## Requisitos do enunciado
 

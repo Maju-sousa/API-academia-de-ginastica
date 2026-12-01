@@ -25,7 +25,7 @@ A nota da apresentação é **individual**, então todo mundo precisa falar de u
 
 ### 1. Painel e papéis
 
-Entrar como `admin@starlife.dev` e mostrar o painel. O chip no canto superior direito mostra qual réplica respondeu cada requisição (é o ID do container); ele muda enquanto vocês navegam. Sair e entrar como `member@starlife.dev`: o menu vira "Meu perfil", o botão de novo treino some e o membro só vê os próprios dados.
+Entrar como `admin@startlife.dev` e mostrar o painel. O chip no canto superior direito mostra qual réplica respondeu cada requisição (é o ID do container); ele muda enquanto vocês navegam. Sair e entrar como `member@startlife.dev`: o menu vira "Meu perfil", o botão de novo treino some e o membro só vê os próprios dados.
 
 ### 2. Erros padronizados (Swagger)
 
@@ -52,16 +52,16 @@ make lb        # ou: node infra/scripts/demo-load-balancing.mjs
 As requisições se alternam entre as 3 réplicas. Agora derrubem uma:
 
 ```powershell
-docker ps --filter "name=starlife-api" --format "table {{.ID}}\t{{.Names}}"
-docker stop starlife-api-2
+docker ps --filter "name=startlife-api" --format "table {{.ID}}\t{{.Names}}"
+docker stop startlife-api-2
 make lb                              # só 2 respondem, nenhuma requisição falha
-docker start starlife-api-2
+docker start startlife-api-2
 ```
 
 ### 5. Cache
 
 ```powershell
-docker compose exec redis redis-cli --scan --pattern "starlife:*"
+docker compose exec redis redis-cli --scan --pattern "startlife:*"
 ```
 
 Abram a tela de Treinos e rodem de novo: aparecem as chaves do cache. `docker compose exec redis redis-cli ttl <chave>` mostra quantos segundos faltam. Editem um treino e rodem o `--scan` de novo: as chaves somem (invalidação).
