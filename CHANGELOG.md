@@ -19,7 +19,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Cliente: indicadores com contagem em Membros e Treinos, treinos em cards com ilustração do grupo
   muscular, mapa de horários e linha do tempo na Presença, check-ins por dia deslizáveis no painel.
 - **Seed de demonstração** com as contas Allyson (gestor), Maria Júlia (treinadora) e Alison (aluno),
-  13 alunos, dois treinadores, fichas variadas e 45 dias de frequência gerados de forma repetível.
+  12 alunos, dois treinadores, fichas variadas e 45 dias de frequência gerados de forma repetível.
 - **Frontend servido pelo Nginx** na mesma origem da API: indicador da réplica que respondeu,
   painel de últimos check-ins, treinos com vários exercícios, detalhe e edição de treino.
 - **CI/CD**: jobs separados para backend e frontend e publicação da imagem no GHCR em push na `main`.
